@@ -213,8 +213,7 @@ patch(Order.prototype, {
             return;
         }
 
-
-        // ===================================
+         // ===================================
         // PRODUCTO NUEVO ABONO
         // ===================================
         if (product.name === "Producto NUEVO ABONO") {
@@ -265,30 +264,13 @@ patch(Order.prototype, {
             const saldo = parseFloat(resultado.saldo || 0);
 
             // ===================================
-            // VALIDAR QUE NO TENGA ABONO
+            // INFORMAR ABONO ACTUAL DEL RMA
             // ===================================
-            if (abono > 0) {
-
-                await popup.add(ErrorPopup, {
-                    title: "RMA con abono registrado",
-                    body: "Este RMA ya tiene un abono registrado. Debe utilizar Producto ABONO.",
-                });
-
-                return;
-            }
-
-            // ===================================
-            // VALIDAR SALDO PENDIENTE
-            // ===================================
-            if (saldo <= 0) {
-
-                await popup.add(ErrorPopup, {
-                    title: "Sin saldo pendiente",
-                    body: "Este RMA no tiene saldo pendiente para registrar un nuevo abono.",
-                });
-
-                return;
-            }
+            await popup.add(ErrorPopup, {
+                title: "Abono actual del RMA",
+                body: `Este RMA lleva un monto abonado de $${abono.toLocaleString("es-CL")}.
+                Saldo actual del RMA: $${saldo.toLocaleString("es-CL")}.`,
+            });
 
             // ===================================
             // SOLICITAR MONTO DEL NUEVO ABONO
@@ -316,16 +298,6 @@ patch(Order.prototype, {
                 await popup.add(ErrorPopup, {
                     title: "Monto inválido",
                     body: "El abono debe ser mayor que cero.",
-                });
-
-                return;
-            }
-
-            if (montoAbono > saldo) {
-
-                await popup.add(ErrorPopup, {
-                    title: "Monto superior al saldo",
-                    body: `El abono ingresado no puede superar el saldo pendiente de $${saldo.toLocaleString("es-CL")}.`,
                 });
 
                 return;
@@ -362,6 +334,7 @@ patch(Order.prototype, {
 
             return;
         }
+
 
         // ===================================
 // PRODUCTO ABONO
