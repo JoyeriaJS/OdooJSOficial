@@ -195,7 +195,7 @@ patch(Order.prototype, {
                 return;
             }
 
-            options.price = -precioNumerico;
+            options.price = 0;
             options.quantity = 1;
             options.merge = false;
 
@@ -205,7 +205,7 @@ patch(Order.prototype, {
 
             if (line) {
                 line.es_producto_gasto = true;
-                line.precio_bloqueado = -precioNumerico;
+                line.precio_bloqueado = precioNumerico;
                 line.gasto_nombre = nombre.payload.trim();
                 line.gasto_descripcion = descripcion.payload.trim();
             }
@@ -213,7 +213,9 @@ patch(Order.prototype, {
             return;
         }
 
-         // ===================================
+
+        
+        // ===================================
         // PRODUCTO NUEVO ABONO
         // ===================================
         if (product.name === "Producto NUEVO ABONO") {
@@ -706,6 +708,8 @@ patch(Orderline.prototype, {
         this.gasto_descripcion =
             json.gasto_descripcion || "";
     },
+
+    
 
     export_for_printing() {
 
